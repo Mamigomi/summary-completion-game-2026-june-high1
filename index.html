@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026년 6월 고1 모의고사 영어 요약문완성 게임</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <p class="kicker">Reading Quest</p>
+      <h1>2026년 6월 고1 모의고사 영어 요약문완성 게임</h1>
+      <div class="status-row" aria-label="Game status">
+        <div>
+          <span>문항</span>
+          <strong id="progressText">0 / 21</strong>
+        </div>
+        <div>
+          <span>점수</span>
+          <strong id="scoreText">0</strong>
+        </div>
+        <div>
+          <span>정답 / 오답</span>
+          <strong id="countText">0 / 0</strong>
+        </div>
+        <div>
+          <span>정답률</span>
+          <strong id="accuracyText">0%</strong>
+        </div>
+        <div>
+          <span>선택</span>
+          <strong id="selectedText">-</strong>
+        </div>
+        <div>
+          <span>결과</span>
+          <strong id="resultStatus">대기</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="loadingPanel" class="panel loading-panel" aria-live="polite">
+        <div class="loader-mark"></div>
+        <h2>문항을 불러오는 중</h2>
+        <p>summary_questions.json 데이터를 확인하고 있습니다.</p>
+      </section>
+
+      <section id="gamePanel" class="game-panel hidden" aria-live="polite">
+        <article class="panel question-card">
+          <div class="card-head">
+            <p class="section-label">No. <span id="sourceNumber">18</span></p>
+            <h2 id="questionTitle">18번 요약문 완성</h2>
+          </div>
+          <p id="questionStem" class="question-stem"></p>
+        </article>
+
+        <article class="panel passage-card">
+          <p class="section-label">Passage</p>
+          <p id="passageText" class="passage-text"></p>
+        </article>
+
+        <div class="arrow-mark" aria-hidden="true">⇩</div>
+
+        <article class="panel summary-card">
+          <p class="section-label">Summary</p>
+          <p id="summaryText" class="summary-text"></p>
+        </article>
+
+        <section class="panel choices-card">
+          <div class="choice-header" aria-hidden="true">
+            <span></span>
+            <span>(A)</span>
+            <span>(B)</span>
+          </div>
+          <div id="choicesList" class="choices-list"></div>
+        </section>
+
+        <div class="action-row">
+          <button id="checkButton" class="primary-button" type="button" disabled>정답 확인</button>
+          <button id="nextButton" class="primary-button" type="button" disabled>다음 문제</button>
+          <button id="restartButton" class="secondary-button" type="button">다시 시작</button>
+        </div>
+
+        <section id="feedbackPanel" class="panel feedback-card hidden">
+          <h2 id="feedbackTitle"></h2>
+          <p id="answerReveal" class="answer-reveal"></p>
+          <div class="explanation-block">
+            <h3>정답 이유</h3>
+            <p id="reasonText"></p>
+          </div>
+          <div class="explanation-block">
+            <h3>해설</h3>
+            <p id="explanationText"></p>
+          </div>
+          <div class="explanation-block">
+            <h3>오답 해설</h3>
+            <ul id="wrongExplanations"></ul>
+          </div>
+        </section>
+      </section>
+
+      <section id="resultPanel" class="panel result-panel hidden" aria-live="polite">
+        <p class="kicker">Game Result</p>
+        <h2 id="rankText">Rank</h2>
+        <div class="result-grid">
+          <div>
+            <span>총 문항 수</span>
+            <strong id="finalTotal">0</strong>
+          </div>
+          <div>
+            <span>정답 수</span>
+            <strong id="finalCorrect">0</strong>
+          </div>
+          <div>
+            <span>오답 수</span>
+            <strong id="finalWrong">0</strong>
+          </div>
+          <div>
+            <span>정답률</span>
+            <strong id="finalAccuracy">0%</strong>
+          </div>
+          <div>
+            <span>점수</span>
+            <strong id="finalScore">0</strong>
+          </div>
+        </div>
+        <button id="resultRestartButton" class="primary-button" type="button">다시 시작</button>
+      </section>
+
+      <section id="errorPanel" class="panel error-panel hidden" role="alert">
+        <h2>데이터를 확인할 수 없습니다</h2>
+        <p id="errorText"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
